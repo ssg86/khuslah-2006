@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>طلب استشارة - خُصلة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><img src="C:\Users\USER\OneDrive\Desktop\project\assets\logo.png.png" alt="logo"><h1>خُصلة</h1></div>
+    <div class="actions"><a href="index.html" class="btn btn-sm">Home</a><a href="cart.html" class="cart-btn">🛒 <span id="cart-count">0</span></a></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section">
+    <h3>طلب استشارة شخصية</h3>
+    <p class="small">املئي البيانات وسنقوم بالتواصل معك. للتواصل المباشر: ٠٥٠٧٨٤٩٩٢٨</p>
+
+    <form id="consult-form">
+      <div class="form-row">
+        <label>الاسم الكامل</label>
+        <input type="text" id="c-name" required>
+      </div>
+      <div class="form-row">
+        <label>رقم الجوال</label>
+        <input type="text" id="c-phone" required>
+      </div>
+      <div class="form-row">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="c-email">
+      </div>
+      <div class="form-row">
+        <label>الرمز</label>
+        <input type="text" id="c-code" placeholder="مثال: رمز المنطقة أو أي رمز تضعينه">
+      </div>
+      <div class="form-row">
+        <label>المشكلة الأساسية</label>
+        <textarea id="c-problem" rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <label>نوع المناخ</label>
+        <select id="c-climate">
+          <option value="dry">جاف</option>
+          <option value="humid">رطب</option>
+          <option value="hot">حار</option>
+          <option value="cold">بارد</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>تأخر الدورة الشهرية</label>
+        <select id="c-period">
+          <option value="no">لا</option>
+          <option value="yes">نعم</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>تفاصيل إضافية</label>
+        <textarea id="c-details" rows="3"></textarea>
+      </div>
+
+      <button class="btn" type="submit">إرسال الطلب</button>
+      <p id="consult-msg" class="small" style="margin-top:10px;color:var(--dark-pink)"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    للتواصل السريع: 📞 ٠٥٠٧٨٤٩٩٢٨ — 📧 <a href="mailto:shadenalnazhab@gmail.com">shadenalnazhab@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('consult-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const req = {
+      name: document.getElementById('c-name').value.trim(),
+      phone: document.getElementById('c-phone').value.trim(),
+      email: document.getElementById('c-email').value.trim(),
+      code: document.getElementById('c-code').value.trim(),
+      problem: document.getElementById('c-problem').value.trim(),
+      climate: document.getElementById('c-climate').value,
+      delayed_period: document.getElementById('c-period').value,
+      details: document.getElementById('c-details').value.trim(),
+      created: new Date().toISOString()
+    };
+    const arr = JSON.parse(localStorage.getItem('kh_consults') || '[]');
+    arr.push(req);
+    localStorage.setItem('kh_consults', JSON.stringify(arr));
+    document.getElementById('consult-msg').textContent = '✔ تم إرسال طلب الاستشارة، سنتواصل معك قريبًا.';
+    this.reset();
+  });
+
+  // update cart count from main app
+  document.addEventListener('DOMContentLoaded', function(){
+    if(window.KH && KH.updateCartCount) KH.updateCartCount();
+  });
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
